@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f6f4ee" />
+  <meta name="description" content="One bottle. Eight beautifully unforgiving levels. A physics-based bottle flip game with moving platforms, crosswinds, and just one more try." />
+  <title>Flip Side — A little water. A lot of nerve.</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23eb653e'/%3E%3Cg transform='rotate(20 32 32)' fill='%23fff9e9'%3E%3Crect x='24' y='10' width='16' height='8' rx='2'/%3E%3Cpath d='M24 20h16v6l5 8v20H19V34l5-8z'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Flip Side home"><span class="brand-symbol"><svg viewBox="0 0 28 32" fill="none"><g transform="rotate(22 14 16)"><path d="M10 4h8v5l3 5v13a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V14l3-5V4Z" stroke="currentColor" stroke-width="2.2"/><path d="M10 2h8M8 19h12M11 24h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></g></svg></span><span>FLIP SIDE<span class="brand-dot">®</span></span></a>
+    <nav aria-label="Main navigation"><a class="nav-active" href="#game">THE GAME</a><button type="button" id="how-nav">HOW TO PLAY <span>↗</span></button></nav>
+    <div class="header-end"><span class="edition"><span class="live-dot"></span> SMALL BOTTLE. BIG ENERGY.</span><button class="icon-button" id="sound-toggle" aria-label="Enable sound" title="Toggle sound (M)"><svg id="sound-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 6 6m0-6-6 6"/></svg></button></div>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title"><div><div class="eyebrow">A PHYSICS GAME ABOUT PERSISTENCE</div><h1 id="page-title">A little water. <span>A lot of nerve.</span></h1></div><p>Flip it. Stick it. Try not to lose it.<br><span>Eight levels. One very stubborn bottle.</span></p></section>
+
+    <section class="game-shell" id="game" aria-label="Bottle flip game">
+      <div class="game-topbar">
+        <div class="level-heading"><span id="level-number" class="level-number">01</span><div><div class="level-title-row"><h2 id="level-name">The Apartment</h2><span id="difficulty" class="difficulty">HARD</span></div><p id="level-subtitle">Every obsession starts at home.</p></div></div>
+        <div class="route-progress" id="route-progress" aria-label="Landing progress"></div>
+        <div class="stats"><div><span>FLIPS</span><strong id="attempt-count">00</strong></div><div><span>PERSONAL BEST</span><strong id="best-count">—</strong></div><button class="icon-button small" id="restart" aria-label="Restart level" title="Restart level (Shift + R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 10a8 8 0 1 1 1.8 8.5M4 4v6h6"/></svg></button><button class="icon-button small" id="pause" aria-label="Pause game" title="Pause (P)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 5v14M16 5v14"/></svg></button></div>
+      </div>
+      <div class="canvas-wrap" id="canvas-wrap">
+        <canvas id="world" width="1200" height="640" tabindex="0" aria-label="Bottle flip playfield. Drag down and back to aim, release to launch. Or hold Space to charge and release. Arrow keys adjust angle, Q and E adjust spin, R retries."></canvas>
+        <div class="scene-label"><span class="live-dot"></span><span id="scene-mechanic">PRECISION LANDINGS</span></div>
+        <div class="wind-chip" id="wind-chip" hidden><span>≋</span><span id="wind-label">CROSSWIND</span></div>
+        <div class="first-hint" id="first-hint"><span class="hint-spark">↙</span><strong>Your move.</strong><span>Drag down & back, then release.</span></div>
+        <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+        <div class="canvas-bottom"><span id="level-tip">A full rotation. A flat landing. You’ve got this.</span><span class="scene-coordinate" id="scene-coordinate">34% WATER · 100% COMMITMENT</span></div>
+        <div class="game-overlay" id="game-overlay" hidden></div>
+      </div>
+      <div class="control-dock">
+        <div class="launch-instruction"><span class="mouse-icon"><span></span></span><div><strong>MAKE YOUR MOVE</strong><span>Drag back & release to flip</span></div></div>
+        <div class="power-block"><div class="control-label"><label for="power">POWER</label><output id="power-value">50%</output></div><input type="range" id="power" min="0" max="100" value="50" aria-label="Launch power" /></div>
+        <div class="angle-block"><div class="control-label"><label for="angle">ANGLE</label><output id="angle-value">62°</output></div><input type="range" id="angle" min="30" max="82" value="62" aria-label="Launch angle" /></div>
+        <div class="spin-block"><div class="control-label"><label for="spin">SPIN</label><output id="spin-value">1.00×</output></div><input type="range" id="spin" min="75" max="130" value="100" aria-label="Bottle spin" /></div>
+        <button type="button" class="flip-button" id="flip-button"><span>FLIP IT</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 18 18 5M7 5h11v11"/></svg></button>
+      </div>
+    </section>
+
+    <section class="levels-section" aria-labelledby="levels-title"><div class="section-heading"><div><span class="eyebrow" id="levels-title">CHOOSE YOUR CHALLENGE</span><span class="section-aside">Different scenery. Same questionable life choices.</span></div><span id="completion-count" class="completion-count">0 / 8 COMPLETED</span></div><div id="level-grid" class="level-grid"></div></section>
+    <footer class="site-footer"><div><span class="keycap wide">SPACE</span> Hold to charge <span class="footer-dot">·</span> <span class="keycap">←</span><span class="keycap">→</span> Aim <span class="footer-dot">·</span><span class="keycap">Q</span><span class="keycap">E</span> Spin <span class="footer-dot">·</span><span class="keycap">R</span> Retry</div><span>MADE FOR THE “ONE MORE TRY” PEOPLE. <span class="footer-star">✳</span></span></footer>
+  </main>
+
+  <dialog id="help-dialog"><button class="dialog-close icon-button" id="close-help" aria-label="Close instructions">✕</button><span class="eyebrow">WELCOME TO FLIP SIDE</span><h2>Easy to flip.<br>Hard to stick.</h2><p>Land upright on each numbered surface, in order. Reach the flag to clear the level. Every throw needs at least one full rotation.</p><div class="help-steps"><div><span>01</span><div><strong>Find your arc</strong><p>Drag down and away from the bottle to aim. A longer pull means more power. Release to throw.</p></div></div><div><span>02</span><div><strong>Dial in the rotation</strong><p>Use the spin slider to turn faster or slower. Line up a full rotation with your landing. Within about 12° of upright is the sweet spot.</p></div></div><div><span>03</span><div><strong>Read the room</strong><p>Watch moving platforms and laser cycles. Wind pushes you in flight. Fragile platforms give you only a moment to leave. A green checkpoint saves your place.</p></div></div></div><div class="help-keyboard">Prefer keys? Hold <kbd>Space</kbd> to charge, then release. <kbd>←</kbd> <kbd>→</kbd> aim · <kbd>Q</kbd> <kbd>E</kbd> spin · <kbd>R</kbd> retry · <kbd>P</kbd> pause. Or set the sliders and hit <strong>FLIP IT</strong>.</div><button class="primary-button" id="start-playing">LET’S STICK THE LANDING <span>↗</span></button></dialog>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

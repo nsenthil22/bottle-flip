@@ -1,0 +1,13 @@
+# Flip Side implementation contract
+
+Browser game, vanilla ES modules. Logical canvas 1200 x 640. No external dependencies.
+
+## Levels (`src/levels.js`, level designer owns)
+Export `levels` array. Each level:
+`{id, name, subtitle, difficulty, mechanic, theme, par, tip, platforms, obstacles?, wind?, tolerance?}`.
+IDs integer 1..8. Themes `loft`, `greenhouse`, `rooftop`, `warehouse`, `lab`, `night`, `arcade`, `summit`.
+Platform `{x,y,w,h,style,move?,checkpoint?,fragile?}`. x is LEFT, y top. h normally 24. Styles `table`, `shelf`, `crate`, `concrete`, `glass`, `goal`. Platforms ordered start to goal. Bottle starts center of first, center y = platform.y - 36. All fit logical viewport; goal x <= 1100. 3-5 platforms. `move:{axis:'x'|'y',amplitude,speed,phase?}` sinusoidal (speed radians/sec). Hazards `{x,y,w,h,type:'laser'|'spikes'|'beam', move?, pulse?}`; pulse `{period,duty,phase?}` active when phase modulo period < period*duty. Wind `{strength,gust,frequency}` gives constant + sin(t*frequency)*gust horizontal acceleration. Tolerance radians default 0.23.
+
+## Engine (`src/physics.js`, physics worker owns)
+Export `GamePhysics` class. constructor(level, onEvent = ()=>{}). `loadLevel(level)`, `reset()`, `retry()` (respawn last checkpoint, attempt total stays), `launch(power, angleDegrees=62, spin=1)` returns boolean, `update(dt)` dt seconds. Fixed substeps <=1/120 sec. Launch speed=400+400*power, vx=cos(angle)*speed, vy=-sin(angle)*speed, angular velocity=(6.2+2.5*power)*spin. Gravity=1000. Bottle half width 15, half height36. Rotation positive clockwise.
+`state`: `{status:'ready'|'flying'|'failed'|'complete', bottle:{x,y,vx,vy,angle,av}, platformIndex, checkpointIndex, attempts, landed, flips, time, flightTime, failure, landFlash}`. Time continues even ready for moving platforms. Platforms follow their movement. `getPlatforms()` returns current transformed platform array, `getObstacles()` transformed + `active`. `getWind()` current horizontal accel. `retry()` restores checkpoint (start unless checkpoint:true reached), increments no attempt (launch increments). onEvent `{type:'launch'|'land'|'fail'|'complete'|'checkpoint', ...}`. Successful landing must reach next platform; one full turn minimum, angle close upright, land x with bottle fully supported. Wrong angle fails. Failure state can tumble and fall; UI invokes retry. Give specific short failure strings. A landed ready bottle follows moving platform. `simulateTrajectory(power,angle,spin,steps=32)` returns points `{x,y}` for brief aim arc with wind. No auto aim. Keep tuning numeric and testable. Main owns all UI/rendering/input.
